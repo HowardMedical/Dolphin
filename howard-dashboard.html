@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Howard Medical Leadership Dashboard</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-800);
+            line-height: 1.5;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-white:hover {
+            background: var(--gray-100);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        .btn-outline:hover {
+            background: var(--gray-100);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 0 2rem;
+            overflow-x: auto;
+        }
+
+        .nav-tabs-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+        }
+
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-500);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: var(--gray-700);
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .stat-icon.blue { background: #dbeafe; }
+        .stat-icon.green { background: #dcfce7; }
+        .stat-icon.yellow { background: #fef3c7; }
+        .stat-icon.purple { background: #f3e8ff; }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .stat-change {
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat-change.positive { color: var(--success); }
+        .stat-change.negative { color: var(--danger); }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-on-track { background: #dcfce7; color: #166534; }
+        .status-on-track::before { background: #22c55e; }
+
+        .status-at-risk { background: #fef3c7; color: #92400e; }
+        .status-at-risk::before { background: #f59e0b; }
+
+        .status-off-track { background: #fee2e2; color: #991b1b; }
+        .status-off-track::before { background: #ef4444; }
+
+        .status-complete { background: #dbeafe; color: #1e40af; }
+        .status-complete::before { background: #3b82f6; }
+
+        .status-pipeline { background: var(--gray-100); color: var(--gray-600); }
+        .status-pipeline::before { background: var(--gray-400); }
+
+        .status-proposal { background: #fef3c7; color: #92400e; }
+        .status-proposal::before { background: #f59e0b; }
+
+        .status-negotiation { background: #dbeafe; color: #1e40af; }
+        .status-negotiation::before { background: #3b82f6; }
+
+        .status-won { background: #dcfce7; color: #166534; }
+        .status-won::before { background: #22c55e; }
+
+        .status-lost { background: #fee2e2; color: #991b1b; }
+        .status-lost::before { background: #ef4444; }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        th {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-500);
+            background: var(--gray-50);
+        }
+
+        tr:hover {
+            background: var(--gray-50);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-fill.green { background: var(--success); }
+        .progress-fill.yellow { background: var(--warning); }
+        .progress-fill.red { background: var(--danger); }
+        .progress-fill.blue { background: var(--primary); }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 0.375rem;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.2s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--gray-400);
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--gray-600);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            max-height: calc(90vh - 140px);
+        }
+
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        /* Monthly Projects Grid */
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .month-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .month-header {
+            padding: 1rem 1.25rem;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .month-name {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .month-count {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            background: var(--gray-200);
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+        }
+
+        .month-projects {
+            padding: 0.5rem;
+        }
+
+        .project-item {
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            background: var(--gray-50);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .project-item:hover {
+            background: var(--gray-100);
+        }
+
+        .project-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-name {
+            font-weight: 500;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .project-meta {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .empty-month {
+            padding: 2rem;
+            text-align: center;
+            color: var(--gray-400);
+            font-size: 0.875rem;
+        }
+
+        /* Daily Wins */
+        .wins-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .win-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--gray-300);
+        }
+
+        .win-card.completed {
+            border-left-color: var(--success);
+        }
+
+        .win-card.incomplete {
+            border-left-color: var(--warning);
+        }
+
+        .win-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .win-date {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .win-member {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .win-commitment {
+            font-size: 0.9375rem;
+            color: var(--gray-700);
+            margin-bottom: 0.75rem;
+        }
+
+        .win-outcome {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            font-style: italic;
+        }
+
+        /* Team Member Tags */
+        .member-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.25rem 0.625rem;
+            background: var(--gray-100);
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .member-avatar {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.625rem;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.375rem;
+            border-radius: 6px;
+            color: var(--gray-400);
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--gray-100);
+            color: var(--gray-600);
+        }
+
+        .action-btn.delete:hover {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .actions-cell {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--gray-400);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state-text {
+            font-size: 0.9375rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .logo h1 {
+                font-size: 1.25rem;
+            }
+
+            .nav-tabs {
+                padding: 0 1rem;
+            }
+
+            .nav-tab {
+                padding: 0.875rem 1rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .card-header {
+                padding: 1rem;
+            }
+
+            .card-body {
+                padding: 1rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            th, td {
+                padding: 0.625rem 0.5rem;
+                font-size: 0.8125rem;
+            }
+
+            .modal {
+                max-width: 100%;
+                margin: 0.5rem;
+            }
+        }
+
+        /* Utility Classes */
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .font-mono { font-family: 'SF Mono', Monaco, monospace; }
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+
+        /* Date Filter */
+        .date-filter {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .date-filter input {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+
+        /* Settings Panel */
+        .settings-section {
+            margin-bottom: 2rem;
+        }
+
+        .settings-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--gray-800);
+        }
+
+        .team-member-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .team-member-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--gray-50);
+            border-radius: 8px;
+        }
+
+        .add-member-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .add-member-form input {
+            flex: 1;
+        }
+
+        /* Summary Items */
+        .summary-section {
+            margin-bottom: 2rem;
+        }
+
+        .summary-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--gray-700);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .priority-summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: var(--gray-50);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .priority-summary-info {
+            flex: 1;
+        }
+
+        .priority-summary-name {
+            font-weight: 500;
+            font-size: 0.9375rem;
+        }
+
+        .priority-summary-owner {
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+        }
+
+        .priority-summary-progress {
+            width: 120px;
+            margin: 0 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                <h1>Howard Medical Dashboard</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-white" onclick="exportData()">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                    </svg>
+                    Export
+                </button>
+                <button class="btn btn-white" onclick="document.getElementById('importFile').click()">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    Import
+                </button>
+                <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+        <div class="nav-tabs-inner">
+            <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
+            <button class="nav-tab" data-tab="priorities">2026 Priorities</button>
+            <button class="nav-tab" data-tab="mrr">MRR Opportunities</button>
+            <button class="nav-tab" data-tab="projects">Monthly Projects</button>
+            <button class="nav-tab" data-tab="wins">Daily Wins</button>
+            <button class="nav-tab" data-tab="settings">Settings</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-label">Total MRR Pipeline</span>
+                        <div class="stat-icon blue">$</div>
+                    </div>
+                    <div class="stat-value" id="totalMrrPipeline">$0</div>
+                    <div class="stat-change positive" id="weightedMrr">Weighted: $0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-label">Priorities Progress</span>
+                        <div class="stat-icon green">%</div>
+                    </div>
+                    <div class="stat-value" id="avgProgress">0%</div>
+                    <div class="stat-change" id="prioritiesStatus">0 On Track / 0 At Risk</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-label">This Week's Wins</span>
+                        <div class="stat-icon yellow">*</div>
+                    </div>
+                    <div class="stat-value" id="weeklyWins">0</div>
+                    <div class="stat-change" id="completionRate">0% completion rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-label">Active Projects</span>
+                        <div class="stat-icon purple">#</div>
+                    </div>
+                    <div class="stat-value" id="activeProjects">0</div>
+                    <div class="stat-change" id="projectsThisMonth">0 due this month</div>
+                </div>
+            </div>
+
+            <div class="card mb-2">
+                <div class="card-header">
+                    <h2 class="card-title">2026 Priorities Overview</h2>
+                </div>
+                <div class="card-body">
+                    <div id="prioritiesSummary"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Activity</h2>
+                </div>
+                <div class="card-body">
+                    <div id="recentActivity"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Priorities Tab -->
+        <div id="priorities" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">2026 Priorities</h2>
+                    <button class="btn btn-primary" onclick="openPriorityModal()">
+                        + Add Priority
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Priority</th>
+                                <th>Owner</th>
+                                <th>Status</th>
+                                <th>Progress</th>
+                                <th>Target Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prioritiesTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- MRR Tab -->
+        <div id="mrr" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">MRR Opportunities</h2>
+                    <button class="btn btn-primary" onclick="openMrrModal()">
+                        + Add Opportunity
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Opportunity</th>
+                                <th>Contact/Account</th>
+                                <th>Monthly Value</th>
+                                <th>Probability</th>
+                                <th>Weighted Value</th>
+                                <th>Status</th>
+                                <th>Next Action</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mrrTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Tab -->
+        <div id="projects" class="tab-content">
+            <div class="card-header" style="background: white; border-radius: 12px 12px 0 0; margin-bottom: 0;">
+                <h2 class="card-title">Monthly Projects - 2026</h2>
+                <button class="btn btn-primary" onclick="openProjectModal()">
+                    + Add Project
+                </button>
+            </div>
+            <div class="months-grid" id="monthsGrid" style="margin-top: 1.5rem;"></div>
+        </div>
+
+        <!-- Daily Wins Tab -->
+        <div id="wins" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Daily Wins Log</h2>
+                    <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                        <div class="date-filter">
+                            <input type="date" id="winsFilterDate" onchange="renderWins()">
+                            <button class="btn btn-outline" onclick="clearWinsFilter()">Clear</button>
+                        </div>
+                        <button class="btn btn-primary" onclick="openWinModal()">
+                            + Log Win
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="winsList" class="wins-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Settings</h2>
+                </div>
+                <div class="card-body">
+                    <div class="settings-section">
+                        <h3 class="settings-title">Team Members</h3>
+                        <div id="teamMembersList" class="team-member-list"></div>
+                        <div class="add-member-form">
+                            <input type="text" id="newMemberName" class="form-input" placeholder="Enter member name">
+                            <input type="text" id="newMemberRole" class="form-input" placeholder="Role (optional)">
+                            <button class="btn btn-primary" onclick="addTeamMember()">Add</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-title">Data Management</h3>
+                        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                            <button class="btn btn-outline" onclick="exportData()">Export All Data (JSON)</button>
+                            <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">Import Data</button>
+                            <button class="btn btn-outline" style="color: var(--danger);" onclick="confirmClearData()">Clear All Data</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-title">Slack Integration</h3>
+                        <p style="color: var(--gray-500); font-size: 0.875rem; margin-bottom: 1rem;">
+                            To set up Slack integration, see the SLACK_SETUP.md file for detailed instructions.
+                        </p>
+                        <div class="form-group">
+                            <label class="form-label">Slack Webhook URL (for notifications)</label>
+                            <input type="text" id="slackWebhook" class="form-input" placeholder="https://hooks.slack.com/services/...">
+                        </div>
+                        <button class="btn btn-primary" onclick="saveSlackSettings()">Save Slack Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Priority Modal -->
+    <div id="priorityModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="priorityModalTitle">Add Priority</h3>
+                <button class="modal-close" onclick="closePriorityModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="priorityId">
+                <div class="form-group">
+                    <label class="form-label">Title *</label>
+                    <input type="text" id="priorityTitle" class="form-input" placeholder="e.g., Increase MRR to $50k/month">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="priorityDescription" class="form-textarea" placeholder="Describe this priority..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Owner *</label>
+                    <select id="priorityOwner" class="form-select"></select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select id="priorityStatus" class="form-select">
+                        <option value="On Track">On Track</option>
+                        <option value="At Risk">At Risk</option>
+                        <option value="Off Track">Off Track</option>
+                        <option value="Complete">Complete</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Progress (%)</label>
+                    <input type="number" id="priorityProgress" class="form-input" min="0" max="100" value="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Target Date</label>
+                    <input type="date" id="priorityTargetDate" class="form-input">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closePriorityModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="savePriority()">Save Priority</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MRR Modal -->
+    <div id="mrrModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="mrrModalTitle">Add Opportunity</h3>
+                <button class="modal-close" onclick="closeMrrModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="mrrId">
+                <div class="form-group">
+                    <label class="form-label">Opportunity Name *</label>
+                    <input type="text" id="mrrName" class="form-input" placeholder="e.g., ABC Healthcare Group">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contact/Account</label>
+                    <input type="text" id="mrrContact" class="form-input" placeholder="Contact name or account">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Monthly Value ($) *</label>
+                    <input type="number" id="mrrValue" class="form-input" min="0" step="100" placeholder="5000">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Probability (%)</label>
+                    <input type="number" id="mrrProbability" class="form-input" min="0" max="100" value="50">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select id="mrrStatus" class="form-select">
+                        <option value="Pipeline">Pipeline</option>
+                        <option value="Proposal">Proposal</option>
+                        <option value="Negotiation">Negotiation</option>
+                        <option value="Won">Won</option>
+                        <option value="Lost">Lost</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Next Action Date</label>
+                    <input type="date" id="mrrNextAction" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notes</label>
+                    <textarea id="mrrNotes" class="form-textarea" placeholder="Additional notes..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeMrrModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveMrr()">Save Opportunity</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="projectModalTitle">Add Project</h3>
+                <button class="modal-close" onclick="closeProjectModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="projectId">
+                <div class="form-group">
+                    <label class="form-label">Project Name *</label>
+                    <input type="text" id="projectName" class="form-input" placeholder="e.g., Launch patient portal">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="projectDescription" class="form-textarea" placeholder="Describe the project..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Target Month *</label>
+                    <select id="projectMonth" class="form-select">
+                        <option value="1">January 2026</option>
+                        <option value="2">February 2026</option>
+                        <option value="3">March 2026</option>
+                        <option value="4">April 2026</option>
+                        <option value="5">May 2026</option>
+                        <option value="6">June 2026</option>
+                        <option value="7">July 2026</option>
+                        <option value="8">August 2026</option>
+                        <option value="9">September 2026</option>
+                        <option value="10">October 2026</option>
+                        <option value="11">November 2026</option>
+                        <option value="12">December 2026</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Owner *</label>
+                    <select id="projectOwner" class="form-select"></select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select id="projectStatus" class="form-select">
+                        <option value="Not Started">Not Started</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="On Hold">On Hold</option>
+                        <option value="Complete">Complete</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Related Priority</label>
+                    <select id="projectPriority" class="form-select">
+                        <option value="">-- None --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Dependencies</label>
+                    <textarea id="projectDependencies" class="form-textarea" placeholder="List any dependencies..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeProjectModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveProject()">Save Project</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Win Modal -->
+    <div id="winModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="winModalTitle">Log Daily Win</h3>
+                <button class="modal-close" onclick="closeWinModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="winId">
+                <div class="form-group">
+                    <label class="form-label">Date *</label>
+                    <input type="date" id="winDate" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Team Member *</label>
+                    <select id="winMember" class="form-select"></select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Morning Commitment *</label>
+                    <textarea id="winCommitment" class="form-textarea" placeholder="What did you commit to accomplish?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Completed?</label>
+                    <select id="winCompleted" class="form-select">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Outcome/Notes</label>
+                    <textarea id="winOutcome" class="form-textarea" placeholder="What was the actual outcome?"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeWinModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveWin()">Save Win</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== DATA STORE =====
+        const STORAGE_KEY = 'howardMedicalDashboard';
+
+        const defaultData = {
+            teamMembers: [
+                { id: '1', name: 'Alex', role: 'CEO' },
+                { id: '2', name: 'Larry', role: '' },
+                { id: '3', name: 'Cynthia', role: '' }
+            ],
+            priorities: [
+                {
+                    id: '1',
+                    title: 'Increase MRR to $50k/month',
+                    description: 'Grow monthly recurring revenue through new client acquisition and upselling existing accounts.',
+                    owner: 'Alex',
+                    status: 'On Track',
+                    progress: 40,
+                    targetDate: '2026-12-31'
+                },
+                {
+                    id: '2',
+                    title: 'Launch new patient portal',
+                    description: 'Deploy a modern, user-friendly patient portal with appointment scheduling and records access.',
+                    owner: 'Larry',
+                    status: 'At Risk',
+                    progress: 25,
+                    targetDate: '2026-06-30'
+                },
+                {
+                    id: '3',
+                    title: 'Hire 2 new clinical staff',
+                    description: 'Recruit and onboard two qualified clinical professionals to support growth.',
+                    owner: 'Cynthia',
+                    status: 'On Track',
+                    progress: 50,
+                    targetDate: '2026-03-31'
+                }
+            ],
+            mrrOpportunities: [
+                {
+                    id: '1',
+                    name: 'ABC Healthcare Group',
+                    contact: 'John Smith',
+                    value: 5000,
+                    probability: 60,
+                    status: 'Proposal',
+                    nextActionDate: '2026-01-15',
+                    notes: 'Follow up after proposal review meeting scheduled for next week.'
+                },
+                {
+                    id: '2',
+                    name: 'Metro Clinic Network',
+                    contact: 'Sarah Johnson',
+                    value: 3500,
+                    probability: 80,
+                    status: 'Negotiation',
+                    nextActionDate: '2026-01-10',
+                    notes: 'Final contract terms being reviewed by their legal team.'
+                },
+                {
+                    id: '3',
+                    name: 'Sunrise Medical Center',
+                    contact: 'Michael Brown',
+                    value: 8000,
+                    probability: 30,
+                    status: 'Pipeline',
+                    nextActionDate: '2026-01-20',
+                    notes: 'Initial discovery call completed. Need to schedule demo.'
+                }
+            ],
+            projects: [
+                {
+                    id: '1',
+                    name: 'Patient Portal MVP',
+                    description: 'Core functionality for patient portal including login and records view',
+                    month: 2,
+                    owner: 'Larry',
+                    status: 'In Progress',
+                    priorityId: '2',
+                    dependencies: 'API infrastructure completion'
+                },
+                {
+                    id: '2',
+                    name: 'Job Posting & Recruitment',
+                    description: 'Post positions and begin candidate screening',
+                    month: 1,
+                    owner: 'Cynthia',
+                    status: 'In Progress',
+                    priorityId: '3',
+                    dependencies: ''
+                },
+                {
+                    id: '3',
+                    name: 'Sales Pipeline Review',
+                    description: 'Quarterly review and optimization of sales processes',
+                    month: 1,
+                    owner: 'Alex',
+                    status: 'Not Started',
+                    priorityId: '1',
+                    dependencies: ''
+                }
+            ],
+            dailyWins: [
+                {
+                    id: '1',
+                    date: '2026-01-02',
+                    member: 'Alex',
+                    commitment: 'Close the Metro Clinic contract negotiation',
+                    completed: 'yes',
+                    outcome: 'Contract sent for final signature. Expected close by EOW.'
+                },
+                {
+                    id: '2',
+                    date: '2026-01-02',
+                    member: 'Larry',
+                    commitment: 'Complete API endpoint for patient records',
+                    completed: 'yes',
+                    outcome: 'API completed and deployed to staging environment.'
+                },
+                {
+                    id: '3',
+                    date: '2026-01-02',
+                    member: 'Cynthia',
+                    commitment: 'Review and shortlist clinical staff candidates',
+                    completed: 'no',
+                    outcome: 'Reviewed 5 candidates, need to complete 3 more tomorrow.'
+                }
+            ],
+            settings: {
+                slackWebhook: ''
+            }
+        };
+
+        let data = loadData();
+
+        function loadData() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                return JSON.parse(stored);
+            }
+            return JSON.parse(JSON.stringify(defaultData));
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            updateDashboard();
+        }
+
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        // ===== TAB NAVIGATION =====
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // ===== PRIORITIES =====
+        function renderPriorities() {
+            const tbody = document.getElementById('prioritiesTable');
+            tbody.innerHTML = data.priorities.map(p => `
+                <tr>
+                    <td>
+                        <div style="font-weight: 500;">${escapeHtml(p.title)}</div>
+                        <div style="font-size: 0.8125rem; color: var(--gray-500);">${escapeHtml(p.description || '').substring(0, 60)}${p.description && p.description.length > 60 ? '...' : ''}</div>
+                    </td>
+                    <td>
+                        <span class="member-tag">
+                            <span class="member-avatar">${p.owner.charAt(0)}</span>
+                            ${escapeHtml(p.owner)}
+                        </span>
+                    </td>
+                    <td><span class="status-badge status-${p.status.toLowerCase().replace(' ', '-')}">${p.status}</span></td>
+                    <td style="width: 150px;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div class="progress-bar" style="flex: 1;">
+                                <div class="progress-fill ${getProgressColor(p.progress)}" style="width: ${p.progress}%;"></div>
+                            </div>
+                            <span style="font-size: 0.8125rem; color: var(--gray-600);">${p.progress}%</span>
+                        </div>
+                    </td>
+                    <td style="font-size: 0.875rem;">${formatDate(p.targetDate)}</td>
+                    <td>
+                        <div class="actions-cell">
+                            <button class="action-btn" onclick="editPriority('${p.id}')" title="Edit">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </button>
+                            <button class="action-btn delete" onclick="deletePriority('${p.id}')" title="Delete">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openPriorityModal(id = null) {
+            document.getElementById('priorityModalTitle').textContent = id ? 'Edit Priority' : 'Add Priority';
+            document.getElementById('priorityId').value = id || '';
+
+            populateOwnerSelect('priorityOwner');
+
+            if (id) {
+                const priority = data.priorities.find(p => p.id === id);
+                document.getElementById('priorityTitle').value = priority.title;
+                document.getElementById('priorityDescription').value = priority.description || '';
+                document.getElementById('priorityOwner').value = priority.owner;
+                document.getElementById('priorityStatus').value = priority.status;
+                document.getElementById('priorityProgress').value = priority.progress;
+                document.getElementById('priorityTargetDate').value = priority.targetDate || '';
+            } else {
+                document.getElementById('priorityTitle').value = '';
+                document.getElementById('priorityDescription').value = '';
+                document.getElementById('priorityStatus').value = 'On Track';
+                document.getElementById('priorityProgress').value = 0;
+                document.getElementById('priorityTargetDate').value = '';
+            }
+
+            document.getElementById('priorityModal').classList.add('active');
+        }
+
+        function closePriorityModal() {
+            document.getElementById('priorityModal').classList.remove('active');
+        }
+
+        function savePriority() {
+            const id = document.getElementById('priorityId').value;
+            const title = document.getElementById('priorityTitle').value.trim();
+            const owner = document.getElementById('priorityOwner').value;
+
+            if (!title || !owner) {
+                alert('Please fill in required fields (Title and Owner)');
+                return;
+            }
+
+            const priorityData = {
+                id: id || generateId(),
+                title: title,
+                description: document.getElementById('priorityDescription').value.trim(),
+                owner: owner,
+                status: document.getElementById('priorityStatus').value,
+                progress: parseInt(document.getElementById('priorityProgress').value) || 0,
+                targetDate: document.getElementById('priorityTargetDate').value
+            };
+
+            if (id) {
+                const index = data.priorities.findIndex(p => p.id === id);
+                data.priorities[index] = priorityData;
+            } else {
+                data.priorities.push(priorityData);
+            }
+
+            saveData();
+            renderPriorities();
+            closePriorityModal();
+        }
+
+        function editPriority(id) {
+            openPriorityModal(id);
+        }
+
+        function deletePriority(id) {
+            if (confirm('Are you sure you want to delete this priority?')) {
+                data.priorities = data.priorities.filter(p => p.id !== id);
+                saveData();
+                renderPriorities();
+            }
+        }
+
+        // ===== MRR OPPORTUNITIES =====
+        function renderMrr() {
+            const tbody = document.getElementById('mrrTable');
+            tbody.innerHTML = data.mrrOpportunities.map(m => {
+                const weighted = m.value * (m.probability / 100);
+                return `
+                    <tr>
+                        <td>
+                            <div style="font-weight: 500;">${escapeHtml(m.name)}</div>
+                        </td>
+                        <td style="font-size: 0.875rem;">${escapeHtml(m.contact || '-')}</td>
+                        <td class="font-mono" style="font-size: 0.875rem;">$${m.value.toLocaleString()}</td>
+                        <td style="font-size: 0.875rem;">${m.probability}%</td>
+                        <td class="font-mono" style="font-size: 0.875rem; font-weight: 500;">$${weighted.toLocaleString()}</td>
+                        <td><span class="status-badge status-${m.status.toLowerCase()}">${m.status}</span></td>
+                        <td style="font-size: 0.875rem;">${formatDate(m.nextActionDate)}</td>
+                        <td>
+                            <div class="actions-cell">
+                                <button class="action-btn" onclick="editMrr('${m.id}')" title="Edit">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                    </svg>
+                                </button>
+                                <button class="action-btn delete" onclick="deleteMrr('${m.id}')" title="Delete">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openMrrModal(id = null) {
+            document.getElementById('mrrModalTitle').textContent = id ? 'Edit Opportunity' : 'Add Opportunity';
+            document.getElementById('mrrId').value = id || '';
+
+            if (id) {
+                const mrr = data.mrrOpportunities.find(m => m.id === id);
+                document.getElementById('mrrName').value = mrr.name;
+                document.getElementById('mrrContact').value = mrr.contact || '';
+                document.getElementById('mrrValue').value = mrr.value;
+                document.getElementById('mrrProbability').value = mrr.probability;
+                document.getElementById('mrrStatus').value = mrr.status;
+                document.getElementById('mrrNextAction').value = mrr.nextActionDate || '';
+                document.getElementById('mrrNotes').value = mrr.notes || '';
+            } else {
+                document.getElementById('mrrName').value = '';
+                document.getElementById('mrrContact').value = '';
+                document.getElementById('mrrValue').value = '';
+                document.getElementById('mrrProbability').value = 50;
+                document.getElementById('mrrStatus').value = 'Pipeline';
+                document.getElementById('mrrNextAction').value = '';
+                document.getElementById('mrrNotes').value = '';
+            }
+
+            document.getElementById('mrrModal').classList.add('active');
+        }
+
+        function closeMrrModal() {
+            document.getElementById('mrrModal').classList.remove('active');
+        }
+
+        function saveMrr() {
+            const id = document.getElementById('mrrId').value;
+            const name = document.getElementById('mrrName').value.trim();
+            const value = parseFloat(document.getElementById('mrrValue').value);
+
+            if (!name || isNaN(value)) {
+                alert('Please fill in required fields (Name and Monthly Value)');
+                return;
+            }
+
+            const mrrData = {
+                id: id || generateId(),
+                name: name,
+                contact: document.getElementById('mrrContact').value.trim(),
+                value: value,
+                probability: parseInt(document.getElementById('mrrProbability').value) || 0,
+                status: document.getElementById('mrrStatus').value,
+                nextActionDate: document.getElementById('mrrNextAction').value,
+                notes: document.getElementById('mrrNotes').value.trim()
+            };
+
+            if (id) {
+                const index = data.mrrOpportunities.findIndex(m => m.id === id);
+                data.mrrOpportunities[index] = mrrData;
+            } else {
+                data.mrrOpportunities.push(mrrData);
+            }
+
+            saveData();
+            renderMrr();
+            closeMrrModal();
+        }
+
+        function editMrr(id) {
+            openMrrModal(id);
+        }
+
+        function deleteMrr(id) {
+            if (confirm('Are you sure you want to delete this opportunity?')) {
+                data.mrrOpportunities = data.mrrOpportunities.filter(m => m.id !== id);
+                saveData();
+                renderMrr();
+            }
+        }
+
+        // ===== PROJECTS =====
+        const months = ['January', 'February', 'March', 'April', 'May', 'June',
+                       'July', 'August', 'September', 'October', 'November', 'December'];
+
+        function renderProjects() {
+            const grid = document.getElementById('monthsGrid');
+            grid.innerHTML = months.map((month, index) => {
+                const monthNum = index + 1;
+                const monthProjects = data.projects.filter(p => p.month === monthNum);
+
+                return `
+                    <div class="month-card">
+                        <div class="month-header">
+                            <span class="month-name">${month} 2026</span>
+                            <span class="month-count">${monthProjects.length} project${monthProjects.length !== 1 ? 's' : ''}</span>
+                        </div>
+                        <div class="month-projects">
+                            ${monthProjects.length > 0 ? monthProjects.map(p => `
+                                <div class="project-item" onclick="editProject('${p.id}')">
+                                    <div class="project-name">${escapeHtml(p.name)}</div>
+                                    <div class="project-meta">
+                                        <span class="member-tag">
+                                            <span class="member-avatar">${p.owner.charAt(0)}</span>
+                                            ${escapeHtml(p.owner)}
+                                        </span>
+                                        <span class="status-badge status-${getProjectStatusClass(p.status)}">${p.status}</span>
+                                    </div>
+                                </div>
+                            `).join('') : '<div class="empty-month">No projects scheduled</div>'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getProjectStatusClass(status) {
+            const map = {
+                'Not Started': 'pipeline',
+                'In Progress': 'negotiation',
+                'On Hold': 'at-risk',
+                'Complete': 'complete'
+            };
+            return map[status] || 'pipeline';
+        }
+
+        function openProjectModal(id = null) {
+            document.getElementById('projectModalTitle').textContent = id ? 'Edit Project' : 'Add Project';
+            document.getElementById('projectId').value = id || '';
+
+            populateOwnerSelect('projectOwner');
+            populatePrioritySelect();
+
+            if (id) {
+                const project = data.projects.find(p => p.id === id);
+                document.getElementById('projectName').value = project.name;
+                document.getElementById('projectDescription').value = project.description || '';
+                document.getElementById('projectMonth').value = project.month;
+                document.getElementById('projectOwner').value = project.owner;
+                document.getElementById('projectStatus').value = project.status;
+                document.getElementById('projectPriority').value = project.priorityId || '';
+                document.getElementById('projectDependencies').value = project.dependencies || '';
+            } else {
+                document.getElementById('projectName').value = '';
+                document.getElementById('projectDescription').value = '';
+                document.getElementById('projectMonth').value = new Date().getMonth() + 1;
+                document.getElementById('projectStatus').value = 'Not Started';
+                document.getElementById('projectPriority').value = '';
+                document.getElementById('projectDependencies').value = '';
+            }
+
+            document.getElementById('projectModal').classList.add('active');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('active');
+        }
+
+        function populatePrioritySelect() {
+            const select = document.getElementById('projectPriority');
+            select.innerHTML = '<option value="">-- None --</option>' +
+                data.priorities.map(p => `<option value="${p.id}">${escapeHtml(p.title)}</option>`).join('');
+        }
+
+        function saveProject() {
+            const id = document.getElementById('projectId').value;
+            const name = document.getElementById('projectName').value.trim();
+            const owner = document.getElementById('projectOwner').value;
+
+            if (!name || !owner) {
+                alert('Please fill in required fields (Name and Owner)');
+                return;
+            }
+
+            const projectData = {
+                id: id || generateId(),
+                name: name,
+                description: document.getElementById('projectDescription').value.trim(),
+                month: parseInt(document.getElementById('projectMonth').value),
+                owner: owner,
+                status: document.getElementById('projectStatus').value,
+                priorityId: document.getElementById('projectPriority').value,
+                dependencies: document.getElementById('projectDependencies').value.trim()
+            };
+
+            if (id) {
+                const index = data.projects.findIndex(p => p.id === id);
+                data.projects[index] = projectData;
+            } else {
+                data.projects.push(projectData);
+            }
+
+            saveData();
+            renderProjects();
+            closeProjectModal();
+        }
+
+        function editProject(id) {
+            openProjectModal(id);
+        }
+
+        function deleteProject(id) {
+            if (confirm('Are you sure you want to delete this project?')) {
+                data.projects = data.projects.filter(p => p.id !== id);
+                saveData();
+                renderProjects();
+            }
+        }
+
+        // ===== DAILY WINS =====
+        function renderWins() {
+            const filterDate = document.getElementById('winsFilterDate').value;
+            let wins = [...data.dailyWins].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (filterDate) {
+                wins = wins.filter(w => w.date === filterDate);
+            }
+
+            const container = document.getElementById('winsList');
+
+            if (wins.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">*</div>
+                        <div class="empty-state-text">No daily wins logged yet</div>
+                        <button class="btn btn-primary" onclick="openWinModal()">Log Your First Win</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = wins.map(w => `
+                <div class="win-card ${w.completed === 'yes' ? 'completed' : 'incomplete'}">
+                    <div class="win-header">
+                        <div>
+                            <span class="win-date">${formatDate(w.date)}</span>
+                            <span style="margin: 0 0.5rem; color: var(--gray-300);">|</span>
+                            <span class="win-member">${escapeHtml(w.member)}</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <span class="status-badge ${w.completed === 'yes' ? 'status-complete' : 'status-at-risk'}">
+                                ${w.completed === 'yes' ? 'Completed' : 'Not Completed'}
+                            </span>
+                            <button class="action-btn" onclick="editWin('${w.id}')" title="Edit">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </button>
+                            <button class="action-btn delete" onclick="deleteWin('${w.id}')" title="Delete">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="win-commitment">"${escapeHtml(w.commitment)}"</div>
+                    ${w.outcome ? `<div class="win-outcome">Outcome: ${escapeHtml(w.outcome)}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function clearWinsFilter() {
+            document.getElementById('winsFilterDate').value = '';
+            renderWins();
+        }
+
+        function openWinModal(id = null) {
+            document.getElementById('winModalTitle').textContent = id ? 'Edit Win' : 'Log Daily Win';
+            document.getElementById('winId').value = id || '';
+
+            populateOwnerSelect('winMember');
+
+            if (id) {
+                const win = data.dailyWins.find(w => w.id === id);
+                document.getElementById('winDate').value = win.date;
+                document.getElementById('winMember').value = win.member;
+                document.getElementById('winCommitment').value = win.commitment;
+                document.getElementById('winCompleted').value = win.completed;
+                document.getElementById('winOutcome').value = win.outcome || '';
+            } else {
+                document.getElementById('winDate').value = new Date().toISOString().split('T')[0];
+                document.getElementById('winCommitment').value = '';
+                document.getElementById('winCompleted').value = 'yes';
+                document.getElementById('winOutcome').value = '';
+            }
+
+            document.getElementById('winModal').classList.add('active');
+        }
+
+        function closeWinModal() {
+            document.getElementById('winModal').classList.remove('active');
+        }
+
+        function saveWin() {
+            const id = document.getElementById('winId').value;
+            const date = document.getElementById('winDate').value;
+            const member = document.getElementById('winMember').value;
+            const commitment = document.getElementById('winCommitment').value.trim();
+
+            if (!date || !member || !commitment) {
+                alert('Please fill in required fields (Date, Member, and Commitment)');
+                return;
+            }
+
+            const winData = {
+                id: id || generateId(),
+                date: date,
+                member: member,
+                commitment: commitment,
+                completed: document.getElementById('winCompleted').value,
+                outcome: document.getElementById('winOutcome').value.trim()
+            };
+
+            if (id) {
+                const index = data.dailyWins.findIndex(w => w.id === id);
+                data.dailyWins[index] = winData;
+            } else {
+                data.dailyWins.push(winData);
+            }
+
+            saveData();
+            renderWins();
+            closeWinModal();
+        }
+
+        function editWin(id) {
+            openWinModal(id);
+        }
+
+        function deleteWin(id) {
+            if (confirm('Are you sure you want to delete this win?')) {
+                data.dailyWins = data.dailyWins.filter(w => w.id !== id);
+                saveData();
+                renderWins();
+            }
+        }
+
+        // ===== TEAM MEMBERS / SETTINGS =====
+        function renderTeamMembers() {
+            const container = document.getElementById('teamMembersList');
+            container.innerHTML = data.teamMembers.map(m => `
+                <div class="team-member-item">
+                    <div>
+                        <span class="member-tag">
+                            <span class="member-avatar">${m.name.charAt(0)}</span>
+                            ${escapeHtml(m.name)}
+                        </span>
+                        ${m.role ? `<span style="margin-left: 0.5rem; color: var(--gray-500); font-size: 0.8125rem;">${escapeHtml(m.role)}</span>` : ''}
+                    </div>
+                    <button class="action-btn delete" onclick="removeTeamMember('${m.id}')" title="Remove">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+
+            // Load Slack settings
+            document.getElementById('slackWebhook').value = data.settings.slackWebhook || '';
+        }
+
+        function addTeamMember() {
+            const name = document.getElementById('newMemberName').value.trim();
+            const role = document.getElementById('newMemberRole').value.trim();
+
+            if (!name) {
+                alert('Please enter a member name');
+                return;
+            }
+
+            data.teamMembers.push({
+                id: generateId(),
+                name: name,
+                role: role
+            });
+
+            saveData();
+            renderTeamMembers();
+            document.getElementById('newMemberName').value = '';
+            document.getElementById('newMemberRole').value = '';
+        }
+
+        function removeTeamMember(id) {
+            if (data.teamMembers.length <= 1) {
+                alert('You must have at least one team member');
+                return;
+            }
+
+            if (confirm('Are you sure you want to remove this team member?')) {
+                data.teamMembers = data.teamMembers.filter(m => m.id !== id);
+                saveData();
+                renderTeamMembers();
+            }
+        }
+
+        function populateOwnerSelect(selectId) {
+            const select = document.getElementById(selectId);
+            select.innerHTML = data.teamMembers.map(m =>
+                `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)}${m.role ? ` (${escapeHtml(m.role)})` : ''}</option>`
+            ).join('');
+        }
+
+        function saveSlackSettings() {
+            data.settings.slackWebhook = document.getElementById('slackWebhook').value.trim();
+            saveData();
+            alert('Slack settings saved!');
+        }
+
+        // ===== DASHBOARD =====
+        function updateDashboard() {
+            // MRR Pipeline
+            const totalPipeline = data.mrrOpportunities.reduce((sum, m) => sum + m.value, 0);
+            const weightedPipeline = data.mrrOpportunities.reduce((sum, m) => sum + (m.value * m.probability / 100), 0);
+            document.getElementById('totalMrrPipeline').textContent = '$' + totalPipeline.toLocaleString();
+            document.getElementById('weightedMrr').textContent = 'Weighted: $' + Math.round(weightedPipeline).toLocaleString();
+
+            // Priorities Progress
+            const avgProgress = data.priorities.length > 0
+                ? Math.round(data.priorities.reduce((sum, p) => sum + p.progress, 0) / data.priorities.length)
+                : 0;
+            const onTrack = data.priorities.filter(p => p.status === 'On Track').length;
+            const atRisk = data.priorities.filter(p => p.status === 'At Risk' || p.status === 'Off Track').length;
+            document.getElementById('avgProgress').textContent = avgProgress + '%';
+            document.getElementById('prioritiesStatus').textContent = `${onTrack} On Track / ${atRisk} At Risk`;
+
+            // Weekly Wins
+            const oneWeekAgo = new Date();
+            oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+            const recentWins = data.dailyWins.filter(w => new Date(w.date) >= oneWeekAgo);
+            const completedWins = recentWins.filter(w => w.completed === 'yes').length;
+            const completionRate = recentWins.length > 0 ? Math.round((completedWins / recentWins.length) * 100) : 0;
+            document.getElementById('weeklyWins').textContent = completedWins;
+            document.getElementById('completionRate').textContent = completionRate + '% completion rate';
+
+            // Active Projects
+            const currentMonth = new Date().getMonth() + 1;
+            const activeProjects = data.projects.filter(p => p.status !== 'Complete').length;
+            const dueThisMonth = data.projects.filter(p => p.month === currentMonth && p.status !== 'Complete').length;
+            document.getElementById('activeProjects').textContent = activeProjects;
+            document.getElementById('projectsThisMonth').textContent = dueThisMonth + ' due this month';
+
+            // Priorities Summary
+            const prioritiesSummary = document.getElementById('prioritiesSummary');
+            if (data.priorities.length === 0) {
+                prioritiesSummary.innerHTML = '<div class="empty-state"><div class="empty-state-text">No priorities yet</div></div>';
+            } else {
+                prioritiesSummary.innerHTML = data.priorities.map(p => `
+                    <div class="priority-summary-item">
+                        <div class="priority-summary-info">
+                            <div class="priority-summary-name">${escapeHtml(p.title)}</div>
+                            <div class="priority-summary-owner">${escapeHtml(p.owner)}</div>
+                        </div>
+                        <div class="priority-summary-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill ${getProgressColor(p.progress)}" style="width: ${p.progress}%;"></div>
+                            </div>
+                        </div>
+                        <span class="status-badge status-${p.status.toLowerCase().replace(' ', '-')}">${p.status}</span>
+                    </div>
+                `).join('');
+            }
+
+            // Recent Activity
+            const recentActivity = document.getElementById('recentActivity');
+            const allWins = [...data.dailyWins].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+
+            if (allWins.length === 0) {
+                recentActivity.innerHTML = '<div class="empty-state"><div class="empty-state-text">No recent activity</div></div>';
+            } else {
+                recentActivity.innerHTML = allWins.map(w => `
+                    <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-100);">
+                        <span style="color: ${w.completed === 'yes' ? 'var(--success)' : 'var(--warning)'}; font-size: 1.25rem;">
+                            ${w.completed === 'yes' ? '&#10004;' : '&#9711;'}
+                        </span>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500; font-size: 0.9375rem;">${escapeHtml(w.member)}: ${escapeHtml(w.commitment.substring(0, 50))}${w.commitment.length > 50 ? '...' : ''}</div>
+                            <div style="font-size: 0.8125rem; color: var(--gray-500);">${formatDate(w.date)}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ===== IMPORT/EXPORT =====
+        function exportData() {
+            const jsonStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'howard-medical-dashboard-' + new Date().toISOString().split('T')[0] + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+
+                    // Validate structure
+                    if (!importedData.teamMembers || !importedData.priorities ||
+                        !importedData.mrrOpportunities || !importedData.projects || !importedData.dailyWins) {
+                        throw new Error('Invalid data structure');
+                    }
+
+                    if (confirm('This will replace all current data. Are you sure?')) {
+                        data = importedData;
+                        saveData();
+                        renderAll();
+                        alert('Data imported successfully!');
+                    }
+                } catch (err) {
+                    alert('Error importing data: Invalid file format');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function confirmClearData() {
+            if (confirm('Are you sure you want to clear ALL data? This cannot be undone.')) {
+                if (confirm('Really? All priorities, opportunities, projects, and wins will be deleted.')) {
+                    data = JSON.parse(JSON.stringify(defaultData));
+                    saveData();
+                    renderAll();
+                    alert('Data has been reset to defaults.');
+                }
+            }
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function getProgressColor(progress) {
+            if (progress >= 70) return 'green';
+            if (progress >= 40) return 'yellow';
+            return 'red';
+        }
+
+        function renderAll() {
+            renderPriorities();
+            renderMrr();
+            renderProjects();
+            renderWins();
+            renderTeamMembers();
+            updateDashboard();
+        }
+
+        // ===== INITIALIZE =====
+        document.addEventListener('DOMContentLoaded', renderAll);
+    </script>
+</body>
+</html>
